@@ -1,29 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Geist, Geist_Mono } from "next/font/google";
+import { Figtree, Geist_Mono, Newsreader } from "next/font/google";
 import { site } from "@/data/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
 
-const display = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const display = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
+});
+
+const sans = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
   display: "swap",
 });
 
-const sans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
+/** Only used inside the agent terminal demo. */
 const mono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
+const title = `${site.name}, ${site.role}`;
+
 const description =
-  "Full-Stack Software Engineer building web apps, APIs, and dashboards for startups, logistics, finance, and e-commerce. Ships fast with AI coding agents. Available for full-time roles and freelance projects.";
+  "Full-stack software engineer in Mogadishu building web and mobile apps, APIs and databases with TypeScript, Next.js, React Native, Node.js and PostgreSQL. Available for full-time roles and freelance projects.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -32,36 +37,27 @@ const jsonLd = {
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   url: site.url,
-  image: site.profileImage ? `${site.url}${site.profileImage}` : undefined,
+  image: `${site.url}${site.profileImage}`,
   sameAs: site.socials.map((social) => social.href),
-  knowsAbout: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "MongoDB"],
+  knowsAbout: ["Next.js", "React", "React Native", "TypeScript", "Node.js", "PostgreSQL", "REST APIs"],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   alternates: { canonical: "/" },
-  title: {
-    default: `${site.name} — Full-Stack Software Engineer`,
-    template: `%s — ${site.name}`,
-  },
+  title,
   description,
   keywords: [
     site.name,
     "Full-Stack Software Engineer",
+    "Backend Developer",
     "Freelance Web Developer",
-    "Hire Full-Stack Developer",
-    "Logistics Software Developer",
-    "Dashboard Development",
-    "Agentic Coding",
-    "AI-Assisted Development",
-    "Claude Code",
     "Next.js Developer",
-    "React Developer",
+    "React Native Developer",
     "Node.js",
     "TypeScript",
-    "REST APIs",
-    "MongoDB",
     "PostgreSQL",
+    "REST APIs",
   ],
   authors: [{ name: site.name }],
   creator: site.name,
@@ -69,13 +65,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: `${site.name} — Full-Stack Software Engineer`,
+    title,
     description,
     siteName: site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Full-Stack Software Engineer`,
+    title,
     description,
   },
   robots: {
@@ -87,7 +83,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0A0A0A",
+  themeColor: "#0e0c09",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -96,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}
     >
-      <body className="min-h-dvh bg-ink font-sans text-white">
+      <body className="min-h-dvh bg-ink font-sans text-ivory">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

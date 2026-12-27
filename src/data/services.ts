@@ -1,46 +1,29 @@
-export type ServiceIcon = "code" | "database" | "layers" | "sparkle";
-
 export type Service = {
   id: string;
-  index: string;
-  icon: ServiceIcon;
   title: string;
   body: string;
-  deliverables: string[];
 };
 
 export const services: Service[] = [
   {
     id: "web-apps",
-    index: "01",
-    icon: "code",
-    title: "Web Applications",
-    body: "Fast, responsive products built with Next.js and React, from the first screen to production.",
-    deliverables: ["Next.js / React", "Auth & user accounts", "Responsive UI"],
+    title: "Web applications",
+    body: "Complete products in Next.js and React, with accounts, permissions and layouts that work on a phone.",
+  },
+  {
+    id: "mobile-apps",
+    title: "Mobile apps",
+    body: "Apps for iPhone and Android in React Native, connected to the same APIs and data as your website.",
   },
   {
     id: "backends",
-    index: "02",
-    icon: "database",
-    title: "APIs & Backends",
-    body: "Secure REST APIs and data models that stay clean as the product grows.",
-    deliverables: ["Node.js / Express", "PostgreSQL / MongoDB", "Role-based access"],
+    title: "APIs and databases",
+    body: "REST APIs in Node.js and Express, with SQL data models that keep the data correct as the product grows.",
   },
   {
     id: "dashboards",
-    index: "03",
-    icon: "layers",
-    title: "Dashboards & Internal Tools",
-    body: "Admin panels, reports, and tools that turn messy data into decisions.",
-    deliverables: ["Data tables & charts", "Admin panels", "Workflow automation"],
-  },
-  {
-    id: "industry",
-    index: "04",
-    icon: "sparkle",
-    title: "Industry Solutions",
-    body: "Software shaped around how a business actually runs, whatever the field.",
-    deliverables: ["Logistics & shipping", "Finance", "Retail & e-commerce"],
+    title: "Dashboards and internal tools",
+    body: "Admin panels, reports and tools that replace spreadsheets and manual work.",
   },
 ];
 
@@ -103,6 +86,6 @@ export const agentWorkflow: WorkflowStep[] = [
     index: "05",
     title: "Ship",
     body: "Deploy, gather feedback, and iterate quickly.",
-    terminal: [{ kind: "ship", text: "deployed → tracker.vercel.app" }],
+    terminal: [{ kind: "ship", text: "deployed, shipment tracker is live" }],
   },
 ];

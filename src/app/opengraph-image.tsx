@@ -16,36 +16,16 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background:
-            "radial-gradient(circle at 85% 10%, rgba(245,158,11,0.35), transparent 45%), #0a0a0a",
-          color: "#ffffff",
+          background: "#0e0c09",
+          color: "#ecc06a",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 999,
-              background: "#fbbf24",
-            }}
-          />
-          <div style={{ fontSize: 26, letterSpacing: 6, color: "#d4d4d4" }}>
-            {site.role.toUpperCase()}
-          </div>
+        <div style={{ fontSize: 34, color: "#f6f0e4" }}>{site.role}</div>
+        <div style={{ fontSize: 150, lineHeight: 0.98, letterSpacing: -6, maxWidth: 960 }}>
+          {site.name}
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 1, letterSpacing: -3 }}>
-            {site.name}
-          </div>
-          <div style={{ marginTop: 28, fontSize: 38, color: "#f59e0b" }}>
-            Web apps · APIs · Dashboards
-          </div>
-        </div>
-        <div style={{ fontSize: 24, color: "#a3a3a3" }}>
-          Available for full-time roles and freelance projects
-        </div>
+        <div style={{ fontSize: 30, color: "#d6cdbc" }}>Web and mobile apps, APIs and databases</div>
       </div>
     ),
     size,

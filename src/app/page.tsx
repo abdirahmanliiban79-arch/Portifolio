@@ -1,11 +1,11 @@
 import { Nav } from "@/components/navigation/Nav";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Services } from "@/components/sections/Services";
+import { Work } from "@/components/sections/Work";
 import { AgentWorkflow } from "@/components/sections/AgentWorkflow";
-import { Experience } from "@/components/sections/Experience";
+import { Services } from "@/components/sections/Services";
 import { Skills } from "@/components/sections/Skills";
-import { Contact } from "@/components/sections/Contact";
+import { Experience } from "@/components/sections/Experience";
+import { ViewCv } from "@/components/sections/ViewCv";
 import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
@@ -14,12 +14,12 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <About />
-        <Services />
+        <Work />
         <AgentWorkflow />
-        <Experience />
+        <Services />
         <Skills />
-        <Contact />
+        <Experience />
+        <ViewCv />
       </main>
       <Footer />
     </>

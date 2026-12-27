@@ -3,14 +3,10 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "@/lib/cn";
-import { CheckIcon } from "@/components/ui/Icons";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Container, Heading } from "@/components/ui/Section";
 import { ToolLogo } from "@/components/ui/ToolLogo";
-import { RollingNumber } from "@/components/motion/RollingNumber";
 import { WipeReveal } from "@/components/motion/WipeReveal";
-import { skillGroups, strengths } from "@/data/skills";
+import { skillGroups } from "@/data/skills";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -51,20 +47,12 @@ export function Skills() {
   }
 
   return (
-    <Section
-      id="skills"
-      labelledBy="skills-title"
-      className="border-t border-white/[0.06]"
-    >
-      <SectionHeading
+    <section id="skills" aria-labelledby="skills-title" className="overflow-hidden py-24 lg:py-32">
+      <Container>
+      <Heading
         id="skills-title"
-        eyebrow="05 / Skills"
-        title={
-          <>
-            My stack, <span className="text-gold-gradient">end to end.</span>
-          </>
-        }
-        lead="Pick a layer to see the tools I use there."
+        title="The tools I build with"
+        lead="Choose an area to see what I use."
       />
 
       <WipeReveal>
@@ -94,8 +82,8 @@ export function Skills() {
                   className={cn(
                     "group relative flex shrink-0 items-center gap-4 rounded-2xl border px-4 py-3 text-left transition-colors duration-300 lg:px-5 lg:py-4",
                     selected
-                      ? "border-gold/40 text-white"
-                      : "border-white/[0.06] text-secondary hover:border-white/15 hover:text-white",
+                      ? "border-gold/40 text-ivory"
+                      : "border-white/[0.06] text-secondary hover:border-white/15 hover:text-ivory",
                   )}
                 >
                   {selected ? (
@@ -105,19 +93,8 @@ export function Skills() {
                       className="absolute inset-0 rounded-2xl bg-gradient-to-r from-gold/[0.14] to-gold/[0.02]"
                     />
                   ) : null}
-                  <span
-                    className={cn(
-                      "relative font-mono text-[11px] tracking-[0.2em] transition-colors",
-                      selected ? "text-gold" : "text-muted",
-                    )}
-                  >
-                    {group.index}
-                  </span>
-                  <span className="relative font-display text-base font-medium whitespace-nowrap lg:flex-1 lg:text-xl">
+                  <span className="relative text-lg font-medium whitespace-nowrap lg:text-xl">
                     {group.title}
-                  </span>
-                  <span className="relative hidden font-mono text-[11px] text-muted lg:inline">
-                    {group.items.length}
                   </span>
                 </button>
               );
@@ -131,7 +108,7 @@ export function Skills() {
             role="tabpanel"
             aria-labelledby={`skills-tab-${active.id}`}
             onPointerMove={onPanelMove}
-            className="group/panel relative min-h-[24rem] overflow-hidden rounded-[2rem] border border-white/[0.08] bg-ink-raised/60 p-6 sm:p-10 lg:col-span-8"
+            className="group/panel relative min-h-[24rem] overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-raised/60 p-6 sm:p-10 lg:col-span-8"
           >
             {/* Cursor spotlight */}
             <div
@@ -139,18 +116,8 @@ export function Skills() {
               className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/panel:opacity-100"
               style={{
                 background:
-                  "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(245 158 11 / 0.09), transparent 65%)",
+                  "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(219 165 69 / 0.09), transparent 65%)",
               }}
-            />
-            <span
-              aria-hidden="true"
-              className="text-outline-gold pointer-events-none absolute top-4 right-6 font-display text-[7rem] font-semibold select-none sm:right-10 sm:text-[9rem]"
-            >
-              <RollingNumber value={active.index} />
-            </span>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-gold/[0.10] blur-[90px]"
             />
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -161,10 +128,10 @@ export function Skills() {
                 transition={{ duration: 0.4, ease }}
                 className="relative"
               >
-                <h3 className="font-display text-4xl font-semibold tracking-[-0.02em] text-white sm:text-5xl">
+                <h3 className="display text-4xl text-ivory sm:text-6xl">
                   {active.title}
                 </h3>
-                <p className="mt-4 max-w-md text-secondary">{active.capability}</p>
+                <p className="mt-4 max-w-md text-lg leading-relaxed text-secondary">{active.capability}</p>
 
                 <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {active.items.map((item, index) => (
@@ -177,9 +144,9 @@ export function Skills() {
                     >
                       <ToolLogo
                         name={item}
-                        className="text-white/70 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:text-gold"
+                        className="text-gold transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:text-gold"
                       />
-                      <span className="text-sm font-medium text-white sm:text-[15px]">
+                      <span className="font-medium text-ivory">
                         {item}
                       </span>
                     </motion.li>
@@ -190,22 +157,7 @@ export function Skills() {
           </div>
         </div>
       </WipeReveal>
-
-      <Reveal delay={120}>
-        <div className="mt-10 flex flex-col gap-4 rounded-[2rem] border border-white/[0.06] px-6 py-5 sm:flex-row sm:items-center sm:px-8">
-          <p className="shrink-0 font-mono text-[11px] tracking-[0.3em] text-muted uppercase">
-            Core strengths
-          </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {strengths.map((strength) => (
-              <li key={strength} className="flex items-center gap-2 text-sm text-secondary">
-                <CheckIcon className="size-3.5 text-gold" />
-                {strength}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
-    </Section>
+      </Container>
+    </section>
   );
 }

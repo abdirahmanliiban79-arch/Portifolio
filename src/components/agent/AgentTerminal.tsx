@@ -11,7 +11,7 @@ const prefix: Record<TerminalLine["kind"], string> = {
 };
 
 const tone: Record<TerminalLine["kind"], string> = {
-  cmd: "text-white",
+  cmd: "text-ivory",
   info: "text-secondary",
   ok: "text-emerald-400",
   wait: "text-gold",
@@ -43,8 +43,8 @@ export function AgentTerminal({ steps, step, animate = true, className }: AgentT
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="ml-2 font-mono text-[11px] text-muted">
-          agent — shipment-tracker
+        <span className="ml-2 font-mono text-xs text-muted">
+          shipment-tracker
         </span>
       </div>
       <div

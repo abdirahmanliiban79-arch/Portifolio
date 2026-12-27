@@ -1,76 +1,45 @@
-import type { ComponentType, SVGProps } from "react";
-import {
-  ArrowUpRightIcon,
-  GitHubIcon,
-  LinkedInIcon,
-  MailIcon,
-  SparkleIcon,
-} from "@/components/ui/Icons";
+import { ContactDialog } from "@/components/contact/ContactDialog";
+import { Container } from "@/components/ui/Section";
 import { site } from "@/data/site";
 
-type SocialIcon = ComponentType<SVGProps<SVGSVGElement>>;
-
-const iconByLabel: Record<string, SocialIcon> = {
-  GitHub: GitHubIcon,
-  LinkedIn: LinkedInIcon,
-};
+const links = [
+  { label: "Email", href: `mailto:${site.email}`, external: false },
+  { label: "WhatsApp", href: site.whatsapp, external: true },
+  ...site.socials.map((social) => ({ label: social.label, href: social.href, external: true })),
+];
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-white/[0.06]">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-          <div>
-            <p className="font-display text-xl text-white">{site.name}</p>
-            <p className="mt-1 font-mono text-[10px] tracking-[0.25em] text-muted uppercase">
-              {site.role}
-            </p>
-          </div>
-          <p className="text-sm leading-relaxed text-muted md:max-w-xs">
-            {site.footerNote}
+    <footer id="contact" className="border-t border-rule pt-24 lg:pt-36">
+      <Container>
+        <h2 className="display max-w-[12ch] text-[clamp(3.4rem,10vw,9rem)] leading-[0.92] tracking-[-0.045em] text-gold-bright">
+          Let’s work together
+        </h2>
+        <div className="mt-10 flex flex-col gap-8 lg:mt-14 lg:flex-row lg:items-center lg:gap-12">
+          <ContactDialog />
+          <p className="max-w-md text-lg leading-relaxed text-secondary">
+            {site.available ? `${site.availabilityLabel} ` : null}I usually reply within a day.
           </p>
-          <div className="flex items-center gap-3">
-            {site.socials
-              .filter((social) => social.href)
-              .map((social) => {
-                const Icon = iconByLabel[social.label] ?? SparkleIcon;
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${social.label} profile`}
-                    className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] transition-all duration-300 hover:border-gold/40 hover:text-white"
-                  >
-                    <Icon className="size-4 text-secondary" />
-                  </a>
-                );
-              })}
-            <a
-              href={`mailto:${site.email}`}
-              aria-label={`Email ${site.name}`}
-              className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] transition-all duration-300 hover:border-gold/40 hover:text-white"
-            >
-              <MailIcon className="size-4 text-secondary" />
-            </a>
-          </div>
         </div>
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-6 sm:flex-row">
-          <p className="font-mono text-[10px] text-muted">
-            © {year} {site.name}
+        <div className="mt-24 flex flex-col gap-5 border-t border-rule py-8 text-muted sm:flex-row sm:items-center sm:justify-between lg:mt-32">
+          <p>
+            © {new Date().getFullYear()} {site.name}, {site.location}
           </p>
-          <a
-            href="#main"
-            className="group inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.25em] text-muted uppercase transition-colors hover:text-white"
-          >
-            Back to top
-            <ArrowUpRightIcon className="size-3.5 text-gold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+          <ul className="-ml-3 flex flex-wrap sm:-mr-3 sm:ml-0">
+            {links.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="block px-3 py-2.5 text-secondary hover:text-gold-light"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

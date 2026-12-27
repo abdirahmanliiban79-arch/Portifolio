@@ -1,41 +1,31 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type SectionProps = {
-  id?: string;
-  children: ReactNode;
+/** Standard page width and side padding. */
+export function Container({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12", className)}>
+      {children}
+    </div>
+  );
+}
+
+type HeadingProps = {
+  id: string;
+  title: ReactNode;
+  lead?: ReactNode;
   className?: string;
-  containerClassName?: string;
-  labelledBy?: string;
-  bleed?: boolean;
 };
 
-export function Section({
-  id,
-  children,
-  className,
-  containerClassName,
-  labelledBy,
-  bleed = false,
-}: SectionProps) {
+export function Heading({ id, title, lead, className }: HeadingProps) {
   return (
-    <section
-      id={id}
-      aria-labelledby={labelledBy}
-      className={cn("relative overflow-hidden py-24 sm:py-32 lg:py-40", className)}
-    >
-      {bleed ? (
-        children
-      ) : (
-        <div
-          className={cn(
-            "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12",
-            containerClassName,
-          )}
-        >
-          {children}
-        </div>
-      )}
-    </section>
+    <div className={className}>
+      <h2 id={id} className="display max-w-[18ch] text-[clamp(2.6rem,5.4vw,4.75rem)] leading-[1.02]">
+        {title}
+      </h2>
+      {lead ? (
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-secondary">{lead}</p>
+      ) : null}
+    </div>
   );
 }

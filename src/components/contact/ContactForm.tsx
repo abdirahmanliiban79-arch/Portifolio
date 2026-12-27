@@ -2,7 +2,6 @@
 
 import { useState, type FocusEvent, type FormEvent } from "react";
 import { cn } from "@/lib/cn";
-import { CheckIcon, SendIcon } from "@/components/ui/Icons";
 import { site } from "@/data/site";
 
 type Field = "name" | "email" | "message";
@@ -21,7 +20,7 @@ function validate(field: Field, value: string): string | null {
 }
 
 const inputClass =
-  "w-full rounded-xl border bg-ink-deep/60 px-4 py-3 text-base text-white transition-colors duration-300 outline-none placeholder:text-muted/60 focus:bg-ink-deep sm:text-sm";
+  "w-full rounded-lg border bg-ink-deep px-3.5 py-3 text-base text-ivory placeholder:text-muted";
 
 export function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -101,38 +100,29 @@ export function ContactForm() {
     className: cn(
       inputClass,
       errors[field]
-        ? "border-danger/70 focus:border-danger"
-        : "border-white/10 focus:border-gold/50",
+        ? "border-danger"
+        : "border-field-rule focus:border-gold",
     ),
   });
 
   const fieldError = (field: Field) =>
     errors[field] ? (
-      <p id={`contact-${field}-error`} className="mt-2 text-xs text-danger">
+      <p id={`contact-${field}-error`} className="mt-2 text-sm text-danger">
         {errors[field]}
       </p>
     ) : null;
 
-  const labelClass =
-    "mb-2 block font-mono text-[10px] tracking-[0.25em] text-muted uppercase";
+  const labelClass = "mb-2 block font-medium";
 
   if (status === "sent") {
     return (
-      <div
-        role="status"
-        className="flex min-h-[26rem] flex-col items-center justify-center rounded-[1.75rem] border border-gold/25 bg-white/[0.04] p-8 text-center"
-      >
-        <span className="flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-gold to-gold-light text-ink">
-          <CheckIcon className="size-6" />
-        </span>
-        <h3 className="mt-6 font-display text-2xl text-white">Message sent</h3>
-        <p className="mt-2 max-w-sm text-sm text-muted">
-          Thanks for reaching out. I usually reply within a day.
-        </p>
+      <div role="status">
+        <h3 className="text-xl font-semibold">Message sent</h3>
+        <p className="mt-2 text-muted">Thanks for writing. I usually reply within a day.</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-8 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white transition-colors hover:border-gold/40"
+          className="text-link mt-5 cursor-pointer py-2"
         >
           Send another message
         </button>
@@ -141,17 +131,8 @@ export function ContactForm() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-[1.75rem] border border-white/[0.1] bg-white/[0.05] p-6 backdrop-blur-xl sm:p-8">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.06] to-transparent"
-      />
-      <div className="relative">
-        <h3 className="text-sm font-medium text-white">Start the conversation</h3>
-        <p className="mt-1 text-xs text-muted">
-          {"Tell me what you're building or the role you're hiring for."}
-        </p>
-        <form onSubmit={handleSubmit} noValidate className="mt-6 grid gap-5">
+    <div>
+        <form onSubmit={handleSubmit} noValidate className="grid gap-5">
           {/* Honeypot: hidden from people, bots fill it in */}
           <input
             type="checkbox"
@@ -206,15 +187,14 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-gold-light px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:brightness-105 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+            className="btn-gold w-full disabled:cursor-wait disabled:opacity-70 sm:w-fit"
           >
-            <SendIcon className={cn("size-4", status === "sending" && "animate-pulse")} />
             {status === "sending" ? "Sending…" : "Send message"}
           </button>
         </form>
         <div aria-live="polite">
           {status === "error" ? (
-            <p className="mt-4 text-sm text-danger">
+            <p className="mt-4 text-danger">
               {"The message didn't go through. Try again, or email me at "}
               <a href={`mailto:${site.email}`} className="underline">
                 {site.email}
@@ -223,7 +203,6 @@ export function ContactForm() {
             </p>
           ) : null}
         </div>
-      </div>
     </div>
   );
 }

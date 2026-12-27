@@ -29,10 +29,10 @@ export function ShipmentPreview({ step, className }: { step: number; className?:
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
+          <p className="text-sm text-muted">
             Shipment
           </p>
-          <p className="mt-1 truncate font-display text-lg font-medium text-white">
+          <p className="mt-1 truncate font-display text-2xl text-ivory">
             #SHP-2048
           </p>
         </div>
@@ -45,7 +45,7 @@ export function ShipmentPreview({ step, className }: { step: number; className?:
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.35, ease }}
-                className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300"
+                className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-xs text-emerald-300"
               >
                 <CheckIcon className="size-3" /> tests
               </motion.span>
@@ -57,7 +57,7 @@ export function ShipmentPreview({ step, className }: { step: number; className?:
                 animate={{ opacity: 1, scale: 1, rotate: -5 }}
                 exit={{ opacity: 0, scale: 1.1 }}
                 transition={{ duration: 0.45, ease }}
-                className="rounded border-2 border-gold/60 px-1.5 py-px font-mono text-[9px] font-semibold tracking-[0.2em] text-gold uppercase"
+                className="rounded border-2 border-gold/60 px-1.5 py-px text-xs font-semibold text-gold"
               >
                 Reviewed
               </motion.span>
@@ -69,7 +69,7 @@ export function ShipmentPreview({ step, className }: { step: number; className?:
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.35, ease }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[10px] text-gold"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 text-xs text-gold"
               >
                 <span className="relative flex size-1.5">
                   <span className="animate-ping-once absolute inline-flex size-full rounded-full bg-gold" />
@@ -109,7 +109,7 @@ export function ShipmentPreview({ step, className }: { step: number; className?:
             <span>
               Mogadishu <span className="text-gold">→</span> Nairobi
             </span>
-            <span className="font-mono text-[11px] text-muted">ETA Nov 6</span>
+            <span className="text-sm text-muted">Arrives Friday</span>
           </p>
           <div className="h-2 overflow-hidden rounded-full bg-white/[0.07]">
             <motion.div
@@ -126,7 +126,7 @@ export function ShipmentPreview({ step, className }: { step: number; className?:
                 <span
                   key={t}
                   className={cn(
-                    "flex-1 rounded-lg border px-2 py-1 text-center font-mono text-[10px] transition-colors duration-500",
+                    "flex-1 rounded-lg border px-2 py-1 text-center text-xs transition-colors duration-500",
                     reached
                       ? "border-gold/30 bg-gold/[0.08] text-gold"
                       : "border-white/10 text-muted",

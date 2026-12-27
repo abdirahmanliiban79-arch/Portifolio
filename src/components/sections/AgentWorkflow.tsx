@@ -10,7 +10,7 @@ import {
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Container, Heading } from "@/components/ui/Section";
 import { AgentTerminal } from "@/components/agent/AgentTerminal";
 import { ShipmentPreview } from "@/components/agent/ShipmentPreview";
 import { WipeReveal } from "@/components/motion/WipeReveal";
@@ -21,8 +21,8 @@ const LAST = agentWorkflow.length - 1;
 
 function HumanTag() {
   return (
-    <span className="ml-2 rounded-full border border-gold/30 px-2 py-0.5 align-middle font-mono text-[9px] tracking-[0.2em] text-gold uppercase">
-      Me
+    <span className="ml-3 rounded-full border border-gold/40 px-2.5 py-0.5 align-middle font-sans text-xs tracking-normal text-gold-bright">
+      My step
     </span>
   );
 }
@@ -31,15 +31,15 @@ function StepDot({ step, lit }: { step: WorkflowStep; lit: boolean }) {
   return (
     <span
       className={cn(
-        "relative flex size-10 shrink-0 items-center justify-center rounded-full border font-mono text-xs transition-[background-color,border-color,color,box-shadow] duration-500",
+        "relative flex size-10 shrink-0 items-center justify-center rounded-full border text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-500",
         lit
           ? step.human
-            ? "border-gold bg-gold text-ink shadow-[0_0_0_6px_rgba(245,158,11,0.14)]"
+            ? "border-gold bg-gold text-ink shadow-[0_0_0_6px_rgba(219,165,69,0.16)]"
             : "border-gold/70 bg-ink text-gold"
           : "border-white/12 bg-ink text-muted",
       )}
     >
-      {step.index}
+      {Number(step.index)}
     </span>
   );
 }
@@ -53,7 +53,7 @@ function ScrollScene() {
 
   const { scrollYProgress } = useScroll({
     target: sceneRef,
-    offset: ["start 30%", "end end"],
+    offset: ["start start", "end end"],
   });
   const fill = useSpring(useTransform(scrollYProgress, [0, 0.85], [0, 1]), {
     stiffness: 120,
@@ -80,8 +80,8 @@ function ScrollScene() {
   const step = replayStep ?? scrollStep;
 
   return (
-    <div ref={sceneRef} className="relative mt-16 h-[260vh]">
-      <div className="sticky top-28 grid grid-cols-12 items-center gap-10">
+    <div ref={sceneRef} className="relative -mt-10 h-[270vh]">
+      <div className="sticky top-16 grid h-[calc(100svh-4rem)] min-h-[37rem] grid-cols-12 items-center gap-14">
         {/* Pipeline */}
         <ol className="relative col-span-5 space-y-7">
           <span aria-hidden="true" className="absolute top-5 bottom-5 left-5 w-px bg-white/10" />
@@ -99,15 +99,15 @@ function ScrollScene() {
                 <div
                   className={cn(
                     "pt-1.5 transition-[opacity,transform] duration-500",
-                    lit ? "opacity-100" : "opacity-40",
+                    lit ? "opacity-100" : "opacity-50",
                     current && "translate-x-1",
                   )}
                 >
-                  <p className="font-display text-xl font-medium text-white">
+                  <p className="display text-3xl leading-tight text-ivory">
                     {s.title}
                     {s.human ? <HumanTag /> : null}
                   </p>
-                  <p className="mt-1 max-w-xs text-sm leading-relaxed text-muted">{s.body}</p>
+                  <p className="mt-1 max-w-sm text-base leading-relaxed text-muted">{s.body}</p>
                 </div>
               </li>
             );
@@ -116,15 +116,11 @@ function ScrollScene() {
 
         {/* Live demo */}
         <div className="relative col-span-7 space-y-4">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-10 rounded-full bg-gold/[0.06] blur-[90px]"
-          />
           <AgentTerminal steps={agentWorkflow} step={step} className="relative" />
           <ShipmentPreview step={step} className="relative" />
           <div className="relative flex h-8 items-center justify-between">
-            <p className="font-mono text-[11px] text-muted">
-              Sample project · Shipment Tracker
+            <p className="text-sm text-muted">
+              Sample project: a shipment tracker
             </p>
             <motion.button
               type="button"
@@ -134,9 +130,9 @@ function ScrollScene() {
               transition={{ duration: 0.3 }}
               tabIndex={finished && replayStep === null ? 0 : -1}
               aria-hidden={!(finished && replayStep === null)}
-              className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] text-secondary transition-colors hover:border-gold/40 hover:text-white"
+              className="rounded-full border border-white/15 cursor-pointer px-4 py-1.5 text-sm text-secondary transition-colors hover:border-gold/40 hover:text-ivory"
             >
-              ↻ Replay demo
+              Replay demo
             </motion.button>
           </div>
         </div>
@@ -162,12 +158,12 @@ function StepList({ animate }: { animate: boolean }) {
           >
             <StepDot step={s} lit />
             <div className="min-w-0 flex-1 pt-1.5">
-              <p className="font-display text-lg font-medium text-white">
+              <p className="display text-2xl leading-tight text-ivory">
                 {s.title}
                 {s.human ? <HumanTag /> : null}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{s.body}</p>
-              <div className="mt-3 space-y-1 rounded-xl border border-white/[0.08] bg-ink-deep/80 px-3 py-2.5 font-mono text-[11px]">
+              <p className="mt-1 leading-relaxed text-muted">{s.body}</p>
+              <div className="mt-3 space-y-1 rounded-xl border border-white/[0.08] bg-ink-deep/80 px-3 py-2.5 font-mono text-xs">
                 {s.terminal.map((line) => (
                   <p
                     key={line.text}
@@ -196,25 +192,14 @@ export function AgentWorkflow() {
     <section
       id="agentic"
       aria-labelledby="agentic-title"
-      className="relative border-t border-white/[0.06] py-24 sm:py-32 lg:py-40"
+      className="border-t border-rule py-24 lg:pt-32 lg:pb-16"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            id="agentic-title"
-            eyebrow="03 / Agentic Coding"
-            title={
-              <>
-                Fast with AI agents.{" "}
-                <span className="text-gold-gradient">Reliable by design.</span>
-              </>
-            }
-            lead="Agents do the heavy lifting. I own the plan and the review, so you get speed without surprises."
-          />
-          <p className="hidden font-mono text-[11px] tracking-[0.25em] text-muted uppercase lg:block">
-            Scroll to run the demo ↓
-          </p>
-        </div>
+      <Container>
+        <Heading
+          id="agentic-title"
+          title="Fast with AI agents, reliable by design"
+          lead="Agents do the heavy lifting. I own the plan and the review, so you get speed without surprises."
+        />
 
         <WipeReveal>
           {reduce ? (
@@ -230,7 +215,7 @@ export function AgentWorkflow() {
             </>
           )}
         </WipeReveal>
-      </div>
+      </Container>
     </section>
   );
 }
