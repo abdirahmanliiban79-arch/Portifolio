@@ -11,6 +11,7 @@ type MobileMenuProps = {
   onClose: () => void;
 };
 
+/** Full-width menu under the header, for screens below the lg breakpoint. Following a link also closes it. */
 export function MobileMenu({ open, links, onClose }: MobileMenuProps) {
   return (
     <div
