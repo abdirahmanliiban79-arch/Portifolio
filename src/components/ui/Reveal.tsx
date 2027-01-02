@@ -16,6 +16,7 @@ type RevealProps = {
   y?: number;
 };
 
+/** Marks its content visible once, the first time it scrolls into view. `delay` is in milliseconds and `y` in pixels. */
 export function Reveal({ children, className, delay = 0, y }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
